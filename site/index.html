@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencils Down toolset</title>
+<meta name="description" content="Open tools for building software with AI agents under review: Pencils Down, the ontology kit, Project Narrative, the architecture catalog, division ontology and Confluence ontology import.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #1c1d1f;
+    --muted: #5b5f66;
+    --line: #e3e0d8;
+    --accent: #1f5f8b;
+    --accent-ink: #ffffff;
+    --accent-soft: #e6eff5;
+    --code-bg: #f2f0ea;
+    --warm: #8a5a1e;
+    --warm-soft: #f6ecdd;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518;
+      --surface: #1b1d21;
+      --ink: #e9e7e2;
+      --muted: #a2a6ad;
+      --line: #2e3137;
+      --accent: #7fb6dd;
+      --accent-ink: #0f1a22;
+      --accent-soft: #1c2a35;
+      --code-bg: #202328;
+      --warm: #e0b277;
+      --warm-soft: #2b241b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 650; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  nav.links { display: flex; gap: 22px; font-size: 15px; }
+  nav.links a { color: var(--muted); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); }
+
+  .hero { padding: 88px 0 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600; font-size: clamp(38px, 6vw, 60px); line-height: 1.08;
+    letter-spacing: -0.02em; margin: 0 0 22px; max-width: 16ch;
+  }
+  .lede { font-size: 20px; color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600; font-size: 32px; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 14px;
+  }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .intro { color: var(--muted); max-width: 64ch; margin: 0 0 32px; }
+  p { margin: 0 0 14px; }
+
+  .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .callout {
+    background: var(--warm-soft); border-left: 3px solid var(--warm); padding: 18px 20px; border-radius: 0 8px 8px 0;
+  }
+  .callout p:last-child { margin: 0; }
+
+  figure.flow { margin: 0; }
+  figure.flow svg { width: 100%; height: auto; display: block; }
+  figure.flow figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .flow .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .flow .box.key { fill: var(--accent-soft); stroke: var(--accent); }
+  .flow .t { fill: var(--ink); font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .flow .s { fill: var(--muted); font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .flow .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .flow .head { fill: var(--muted); }
+  .flow .gate { fill: var(--warm); font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: 0.03em; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 22px 18px; }
+  .card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .card .tag { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin-top: 12px; }
+
+  ol.rules { list-style: none; padding: 0; margin: 0; counter-reset: r; display: grid; gap: 18px; }
+  ol.rules li { counter-increment: r; display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
+  ol.rules li::before {
+    content: counter(r); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 650; font-size: 14px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  ol.rules li p { margin: 0; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 18px;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  p code, li code, td code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .steps h3 { margin-bottom: 10px; }
+  .note { font-size: 15px; color: var(--muted); }
+
+  table.say { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.say th, table.say td { text-align: left; vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
+  table.say th { font-weight: 600; width: 38%; }
+  table.say td { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 56px; font-size: 14px; color: var(--muted); }
+  footer p { max-width: 72ch; }
+  .wrap.hero { padding-left: 24px; padding-right: 24px; }
+  .steps > div, .problem > div, .grid > div { min-width: 0; }
+  table.say th, table.say td { overflow-wrap: anywhere; }
+  .family { font-size: 14px; color: var(--muted); }
+  .family a { white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    nav.links { display: none; }
+    .hero { padding: 56px 0 44px; }
+    .problem, .steps, .grid { grid-template-columns: 1fr; }
+    section { padding: 44px 0; }
+  }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Pencils Down toolset</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#tools">Tools</a>
+      <a href="#fit">How they fit</a>
+      <a href="https://github.com/jamiemitchellconsultants">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Jamie Mitchell Consultants</p>
+    <h1>Tools for building software with AI agents, under review</h1>
+    <p class="lede">Pencils Down is a way of delivering features in which the developer types no changes and only prompts AI agents. The agents work in gated phases and stop at every boundary for review. These open tools make that discipline something CI can check, not something people have to remember.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://jamiemitchellconsultants.github.io/pencils-down/">Start with Pencils Down</a>
+      <a class="btn" href="https://jamiemitchellconsultants.github.io/pencils-down/process.html">How the process works</a>
+      <a class="btn" href="#tools">See all the tools</a>
+    </div>
+  </div>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>The tools</h2>
+      <p class="intro">Each tool installs into your own repositories and works on its own. Together they give agents a process, a vocabulary, a memory of decisions and a source of architecture guidance.</p>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/pencils-down/">Pencils Down</a></h3>
+          <p>A Claude Code plugin that sets a repository up for gated, persona-led feature delivery: product owner, analyst, architect, developer and user, each phase in its own reviewed pull request.</p>
+          <span class="tag">The process</span>
+        </div>
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/InternalOntology/">Ontology kit</a></h3>
+          <p>A canonical domain vocabulary, an agent protocol and a deterministic CI check that fails the build when prose drifts from the vocabulary.</p>
+          <span class="tag">The vocabulary</span>
+        </div>
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/Narrative/">Project Narrative</a></h3>
+          <p>A review-first decision history compiled from the explicit Context, Decision and Consequences of merged pull requests. It never invents rationale.</p>
+          <span class="tag">The memory</span>
+        </div>
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/architecture-catalog-template/">Architecture catalog</a></h3>
+          <p>A template for a reviewed catalog of architecture patterns and technology choices, published as an index that Pencils Down’s architect phase consults.</p>
+          <span class="tag">The guidance</span>
+        </div>
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/division-ontology/">Division ontology</a></h3>
+          <p>Gathers many repositories’ ontologies into one catalog with provenance, where every link between concepts is reviewed and matching names create none.</p>
+          <span class="tag">The shared view</span>
+        </div>
+        <div class="card">
+          <h3><a href="https://jamiemitchellconsultants.github.io/confluence-ontology-import/">Confluence ontology import</a></h3>
+          <p>Imports a group of wiki pages into git once, then extracts a governed vocabulary and an evidence-backed knowledge graph, one gated pull request per phase.</p>
+          <span class="tag">The on-ramp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap">
+      <h2>How they fit together</h2>
+      <p class="intro">Knowledge moves from where it is written today, through reviewed repositories, to the agents that build software.</p>
+      <figure class="flow">
+        <svg viewBox="0 0 940 250" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">How the tools fit together</title>
+          <desc id="flow-desc">Confluence ontology import brings wiki knowledge into a group repository. Division ontology gathers repository vocabularies into a catalog. The architecture catalog holds reviewed guidance. Pencils Down repositories consult the guidance and use the ontology kit and Project Narrative.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="head" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <rect class="box" x="10" y="20" width="200" height="64" rx="8"/>
+          <text class="t" x="26" y="46">Confluence import</text>
+          <text class="s" x="26" y="67">wiki pages into git</text>
+
+          <rect class="box" x="10" y="150" width="200" height="64" rx="8"/>
+          <text class="t" x="26" y="176">Architecture catalog</text>
+          <text class="s" x="26" y="197">reviewed guidance</text>
+
+          <rect class="box" x="270" y="20" width="200" height="64" rx="8"/>
+          <text class="t" x="286" y="46">Division ontology</text>
+          <text class="s" x="286" y="67">one reviewed catalog</text>
+
+          <rect class="box key" x="530" y="70" width="200" height="110" rx="8"/>
+          <text class="t" x="546" y="98">Pencils Down repo</text>
+          <text class="s" x="546" y="120">gated phases</text>
+          <text class="s" x="546" y="137">agents prompt, people</text>
+          <text class="s" x="546" y="154">review every boundary</text>
+
+          <rect class="box" x="780" y="40" width="150" height="56" rx="8"/>
+          <text class="t" x="796" y="64">Ontology kit</text>
+          <text class="s" x="796" y="83">vocabulary check</text>
+
+          <rect class="box" x="780" y="150" width="150" height="56" rx="8"/>
+          <text class="t" x="796" y="174">Narrative</text>
+          <text class="s" x="796" y="193">decision history</text>
+
+          <path class="arrow" d="M210,52 L270,52" marker-end="url(#ah)"/>
+          <path class="arrow" d="M470,52 C500,52 500,100 530,100" marker-end="url(#ah)"/>
+          <path class="arrow" d="M210,182 C370,182 470,160 530,150" marker-end="url(#ah)"/>
+          <path class="arrow" d="M730,110 C755,110 755,68 780,68" marker-end="url(#ah)"/>
+          <path class="arrow" d="M730,150 C755,150 755,178 780,178" marker-end="url(#ah)"/>
+        </svg>
+        <figcaption>Every tool keeps a person in charge: agents draft, CI checks, and a reviewer decides.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap problem">
+      <div>
+        <h2>Why “pencils down”</h2>
+        <p>Agents write code fast. Without structure they also skip steps, invent names and leave no record of why. Pencils Down keeps the speed and puts the discipline into checks that fail the build.</p>
+        <p><a href="https://dev.to/jamiemitchellconsultants/pencils-down-how-i-stopped-typing-code-without-sacrificing-discipline-3g07">Read why I built it</a>.</p>
+      </div>
+      <div class="callout">
+        <p><strong>Try it.</strong> In Claude Code:</p>
+<pre><code>/plugin marketplace add jamiemitchellconsultants/pencils-down
+/plugin install pencils-down@pencils-down</code></pre>
+        <p>Then run <code>/init-repo</code> in the repository you want to set up.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="family"><a href="https://jamiemitchellconsultants.github.io/pencils-down/">Pencils Down</a> · <a href="https://jamiemitchellconsultants.github.io/InternalOntology/">Ontology kit</a> · <a href="https://jamiemitchellconsultants.github.io/Narrative/">Project Narrative</a> · <a href="https://jamiemitchellconsultants.github.io/division-ontology/">Division ontology</a> · <a href="https://jamiemitchellconsultants.github.io/architecture-catalog-template/">Architecture catalog</a> · <a href="https://jamiemitchellconsultants.github.io/confluence-ontology-import/">Confluence ontology import</a></p>
+    <p><a href="https://github.com/jamiemitchellconsultants">jamiemitchellconsultants on GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
